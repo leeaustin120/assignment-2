@@ -2,15 +2,6 @@ Problem Set 2
 ================
 Experiments and Causality
 
-  - [1. What happens when pilgrims attend the Hajj pilgrimage to
-    Mecca?](#what-happens-when-pilgrims-attend-the-hajj-pilgrimage-to-mecca)
-  - [2. Randomization Inference
-    Practice](#randomization-inference-practice)
-  - [3. Term Limits Aren’t Good.](#term-limits-arent-good.)
-  - [3. Cluster Randomization](#cluster-randomization)
-  - [4. Sell Phones?](#sell-phones)
-  - [5. Sports Cards](#sports-cards)
-
 # 1\. What happens when pilgrims attend the Hajj pilgrimage to Mecca?
 
 On the one hand, participating in a common task with a diverse group of
@@ -30,7 +21,7 @@ feature `success`. If you’re ambitious, write your fucntion generally so
 that you can also evaluate feeligns toward specific nationalities.
 
 ``` r
-d <- fread("./data/Clingingsmith.2009.csv")
+d <- fread("./data/clingingsmith_2009.csv")
 ```
 
 1.  Using either `dplyr` or `data.table`, group the data by `success`
@@ -97,6 +88,10 @@ to the EPA standard reading, and the values that are recorded are:
 Suppose that we want to test the question, “Do the Visiplume readings
 and the EPA standard readings produce similar enough estimates?”
 
+> (The point of this question is to demonstrate that randomization
+> inference works as a general inferrential paradigm, without
+> *necessairily* being tied to an experiment.)
+
 1.  How would you structure the sharp-null hypothesis – that Visiplume
     and the EPA reaings are the same – in this case?
 
@@ -140,7 +135,7 @@ introduced by senators in both states during 2003.
 ``` r
 library(foreign)
 
-d <- read.dta("./data/Titiunik.2010.dta")
+d <- read.dta("./data/titiunik_2010.dta")
 d <- data.table(d)
 ```
 
@@ -199,22 +194,34 @@ p_value <- 'replace text'
 
 # 3\. Cluster Randomization
 
-Use the data in *Field Experiments* Table 3.3 to simulate cluster
-randomized assignment. (*Notes: (a) Assume 3 clusters in treatment and 4
-in control; and (b) When Gerber and Green say `simulate'', they do not
-mean`run simulations with R code’‘, but rather, in a casual sense
-\`\`take a look at what happens if you do this this way.’’ There is no
-randomization inference necessary to complete this problem.*)
+Use the data in the table below to explore the consequences of cluster
+random assignment. (Assume that there are three clusters in treatment
+and four clusters in control.) Note that there is no randomization
+inference that is necessary to complete this problem because we have
+observed the *impossible* **science table**.
 
 ``` r
 ## load data 
-d <- fread("./data/ggChapter3.csv")
+d <- fread("./data/clustering_data.csv")
 ```
 
 1.  Suppose the clusters are formed by grouping observations {1,2},
     {3,4}, {5,6}, … , {13,14}. Use equation (3.22) to calculate the
-    standard error assuming half of the clusters are randomly assigned
-    to treatment.
+    standard error. Note that, because we have the full schedule of
+    potential outcomes – the science table – it is possible to estimate
+    \(cov(\bar{Y}_{j}(0), \bar{Y}_{j}(1))\). If we did not posess this
+    information, then we would need to work with equation 3.23.
+
+<!-- end list -->
+
+``` r
+clustered_se <- function(fill_out_args) {
+  ## tell us what you're doing 
+  
+
+  return(clustered_se)  
+  } 
+```
 
 2.  Suppose that clusters are instead formed by grouping observations
     {1,14}, {2,13}, {3,12}, … , {7,8}. Use equation (3.22) to calculate
@@ -227,31 +234,43 @@ d <- fread("./data/ggChapter3.csv")
 
 # 4\. Sell Phones?
 
-You are an employee of a newspaper and are planning an experiment to
-demonstrate to Apple that online advertising on your website causes
-people to buy iPhones. Each site visitor shown the ad campaign is
-exposed to $0.10 worth of advertising for iPhones. (Assume all users
-could see ads.) There are 1,000,000 users available to be shown ads on
-your newspaper’s website during the one week campaign.
+Suppose that you are working for a company that sells online display
+advertisements. (The generation’s smartest minds, lost to chasing those
+clicks…) On client, a consumer electronics company is considering using
+your ad network to run a large campaign. In order to evaluate its
+effectiveness, they want to run a smaller experiment to estimate the
+causal impact of the ads on sales of one of their smartphones.
 
-Apple indicates that they make a profit of $100 every time an iPhone
-sells and that 0.5% of visitors to your newspaper’s website buy an
-iPhone in a given week in general, in the absence of any advertising.
+**The facts**
 
-1.  By how much does the ad campaign need to increase the probability of
-    purchase in order to be “worth it” and a positive ROI (supposing
-    there are no long-run effects and all the effects are measured
-    within that week)?
+  - The experiment campaign will run for one week within a randomly
+    samples sub-population of 800,000 users
+  - The cost per *impression* – someone seeing the ad – is $0.20.
+  - The client tells you that they make a profit of $100 every time
+    someone purchases one of their smarphones (e.g. the device costs
+    $400 to manufacture, and are sold for $500.)
+  - When they are **not** running the advertising campaign, the historic
+    rate of purchasing has been that 0.004 of the population (0.4%)
+    makes a purchase of this smartphone.
+  - Assume that everyone who is assigned to the treatment group actually
+    sees the ad.
+  - Suppose there are no long-run effects and all the effects are
+    measured within that week.
 
-2.  Assume the measured effect is 0.2 percentage points. If users are
-    split 50:50 between the treatment group (exposed to iPhone ads) and
-    control group (exposed to unrelated advertising or nothing;
+<!-- end list -->
+
+1.  How large does the treatment effect need to be in order for the
+    campaign to have positive value for the company?
+
+2.  Suppose the measured effect were to be 0.3 percentage points. If
+    users are split 50:50 between the treatment group (exposed to iPhone
+    ads) and control group (exposed to unrelated advertising or nothing;
     something you can assume has no effect), what will be the confidence
     interval of your estimate on whether people purchase the phone?
 
 <!-- end list -->
 
-  - **Note:** The standard error for a two-sample proportion test is
+  - **Hint:** The standard error for a two-sample proportion test is
     \(\sqrt{p(1-p)*(\frac{1}{n_{1}}+\frac{1}{n_{2}})}\) where
     \(p=\frac{x_{1}+x_{2}}{n_{1}+n_{2}}\), where \(x\) and \(n\) refer
     to the number of “successes” (here, purchases) over the number of
@@ -261,14 +280,15 @@ iPhone in a given week in general, in the absence of any advertising.
 
 <!-- end list -->
 
-3.  Is this confidence interval precise enough that you would recommend
-    running this experiment? Why or why not?
+3.  Based on this confidence interval, if the effect were 0.3 percentage
+    points, would you recommend running the production campaign among
+    the whole population? Why or why not?
 
 4.  Your boss at the newspaper, worried about potential loss of revenue,
     says he is not willing to hold back a control group any larger than
     1% of users. What would be the width of the confidence interval for
-    this experiment if only 1% of users were placed in the control
-    group?
+    this experiment if only 1% of users were placed in the control group
+    and 99% were placed in the treatment group?
 
 # 5\. Sports Cards
 
@@ -277,17 +297,17 @@ and David Lucking-Reiley
 ([2000](https://drive.google.com/file/d/0BxwM1dZBYvxBNThsWmFsY1AyNEE/view?usp=sharing)).
 
 ``` r
-d2 <- fread("./data/listData.csv")
-head(d2)
+d <- fread('./data/list_data_2019.csv')
+head(d)
 ```
 
-    ##    bid uniform_price_auction
-    ## 1:   5                     1
-    ## 2:   5                     1
-    ## 3:  20                     0
-    ## 4:   0                     1
-    ## 5:  20                     1
-    ## 6:   0                     1
+    ##    id donation treatment
+    ## 1:  0       15         0
+    ## 2:  1        0         1
+    ## 3:  2        5         1
+    ## 4:  3        0         1
+    ## 5:  4       80         1
+    ## 6:  5       80         0
 
 In this experiment, the experimenters invited consumers at a sports card
 trading show to bid against one other bidder for a pair trading cards.
