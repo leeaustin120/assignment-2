@@ -1,0 +1,61 @@
+# 2. Randomization Inference Practice
+
+Suppose that you've been hired as the data scientist at a quack nootropics company. Despite their fraudulent intent, you're dedicated to doing good data science. Or, at least science as good as you can. 
+
+Their newest serum, *kniht* purports to raise its users' executive function. You think that it is just amphetamines. 
+
+As the data scientist for the company, you convince them to conduct a trial. Great! The good news is this:
+
+- Each person is measured twice.
+- Before one of the measurements, they are given a placebo. Before the other of the measurements they are given *kniht*. 
+- You ask for instrumentation on two concepts: 
+  - Creativity, measured as number of proposed alternative uses of an object. (This is a classic, test of "creativity", proposed by J.P. Guilford. For example, how many things can you propose doing with a camera tripod? )
+  - Physical Arousal, measured through skin conductance (i.e. how sweaty is someone). 
+  
+The bad news is this: The company knows that they're selling nonsense, and they don't want you to be able to prove it. They reason that if they provide you only six test subjects, that you won't be able to prove anything, and that they can hide behind a "fail-to-reject" claim. 
+
+```{r}
+kniht <- data.table(
+  person  = rep(LETTERS[1:6], each = 4), 
+  treat   = rep(0:1, each = 2), 
+  measure = rep(c('creative', 'sweat'))
+)
+
+
+kniht[measure == 'creative' & treat == 0, 
+      value := c(10, 13, 14, 16, 25, 40)]
+kniht[measure == 'creative' & treat == 1, 
+      value := c(12, 11, 13, 20, 21, 46)]
+kniht[measure == 'sweat' & treat == 0, 
+      value := c(0.4, 0.7, 0.3, 0.8, 1.0, 1.4)]
+kniht[measure == 'sweat' & treat == 1, 
+      value := c(0.4, 0.7, 2.0, 0.9, 1.6, 2.2)]
+```
+
+Conduct the following tests. 
+
+1. Conduct the appropriate t-test that respects the repeated-measures nature of the data (is this a paired or independent samples t-test?) for both the `creative` and the `sweat` outcomes. After you conduct your tests, write a narrative statement about what you conclude. 
+
+```{r creative t-test}
+t_test_creative <- 'fill this in'
+```
+
+```{r sweat t-test}
+t_test_sweat <- 'fill this in'
+```
+
+2. Conduct the appropriate randomization inference test that respects the repeated-measures nature of the data. After you conduct your tests, write a narrative statement about what you conclude.  
+
+```{r creative ri}
+# do your work, and then save your computed p-value in the object
+
+creative_ri <- 'fill this in'
+```
+
+```{r sweat ri}
+# do your work, and then save your computed p-value in the object
+
+sweat_ri <- 'fill this in'
+```
+
+3. Which of these tests are more appropriate to the task at hand, and why? Based on the tests that you have run, what do you conclude about the effectiveness of *kniht*? 
