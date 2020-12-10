@@ -1,3 +1,7 @@
+# A Word of Expectation Setting 
+
+- This problem set, because it requires that you write code and estimate models, will take considerably longer than the first problem set. Plan your time accordingly! 
+
 # Guidelines for Submitting Documents
 ## General Guidelines 
 - Please submit a markdown document that contains all your code and answers. 
