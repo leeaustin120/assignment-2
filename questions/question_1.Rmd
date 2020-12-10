@@ -15,7 +15,7 @@ Using the data collected by the authors, test, using randomization infernece, wh
 - Use, as your treatment feature `success`. This variable encodes whether the respondent successfully attended the Hajj. 
 
 ```{r load hajj data }
-d <- fread("./data/clingingsmith_2009.csv")
+d <- fread("../data/clingingsmith_2009.csv")
 ```
 
 1. State the sharp-null hypothesis that you will be testing. 

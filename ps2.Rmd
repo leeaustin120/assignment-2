@@ -2,12 +2,11 @@
 title: "Problem Set 2"
 author: "Alex, Micah, and Scott"
 date: "12/07/2020"
-output: 
-    github_document
+output: github_document
 ---
 
 
-```{r package loads, include=TRUE}
+```{r package loads, warning=FALSE}
 library(data.table)
 library(sandwich)
 library(lmtest)
@@ -16,14 +15,14 @@ library(ggplot2)
 library(knitr)
 ```
 
-```{r, child='question_1.Rmd'}
+```{r, child='./question/question_1.Rmd'}
 ```
 
-```{r, child='question_2.Rmd'}
+```{r, child='./question/question_2.Rmd'}
 ```
 
-```{r, child='question_3.Rmd'}
+```{r, child='./question/question_3.Rmd'}
 ```
 
-```{r, child='question_4.Rmd'}
+```{r, child='./question/question_4.Rmd'}
 ```

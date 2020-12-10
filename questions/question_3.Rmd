@@ -9,7 +9,7 @@ In this question, we are asking you to produce p-values and confidence intervals
 3. Using randomization inference. 
 
 ```{r load cards data }
-d <- fread('./data/list_data_2019.csv')
+d <- fread('../data/list_data_2019.csv')
 ```
 
 1. Using a `t.test`, compute a 95% confidence interval for the difference between the treatment mean and the control mean. After you conduct your test, write a narrative statement, using inline code evaluation that describes what your tests find, and how you interpret these results. (You should be able to look into `str(t_test_cards)` to find the pieces that you want to pull to include in your written results.) 
