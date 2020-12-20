@@ -15,24 +15,25 @@ d <- fread('../data/list_data_2019.csv')
 1. Using a `t.test`, compute a 95% confidence interval for the difference between the treatment mean and the control mean. After you conduct your test, write a narrative statement, using inline code evaluation that describes what your tests find, and how you interpret these results. (You should be able to look into `str(t_test_cards)` to find the pieces that you want to pull to include in your written results.) 
 
 ```{r cards t-test}
-t_test_cards <- 'fill this in'
+t_test_cards <- 'fill this in' # this should be the t.test object. Extract pieces from this object in-text below the code chunk. 
 ```
 
 2. In plain language, what does this confidence interval mean? 
+
+> 
 
 3. Conduct a randomization inference process using an estimator that you write by hand (i.e. in the same way as earlier questions). On the sharp-null distribution that this process creates, compute the 2.5% quantile and the 97.5% quantile using the function `quantile` with the appropriate vector passed to the `probs` argument. After you conduct your test, write a narrative statement of your test results. 
 
 ```{r cards randomization inference} 
 ## first, do you work for the randomization inference
-
-ri_distribution <- 'fill this in'
-ri_quantiles    <- 'fill this in'
+ri_distribution <- 'fill this in' # numeric vector of length equal to your number of RI permutations
+ri_quantiles    <- 'fill this in' # there's a built-in to pull these. 
 ```
 
-4. Do you learn anything different if you regress the outcome on a binary treatment variable? To answer this question, regress `bid` on a binary variable equal to 0 for the control auction and 1 for the treatment auction and then calculate the 95% confidence interval using *classical standard errors*. There is a built-in function that owrks on `lm` class objects that is `confint`.  Look into the documentation to assess how this works.  After you conduct your test, write a narrative statement of your test results. 
+4. Do you learn anything different if you regress the outcome on a binary treatment variable? To answer this question, regress `bid` on a binary variable equal to 0 for the control auction and 1 for the treatment auction and then calculate the 95% confidence interval using *classical standard errors* (in a moment you will calculate with *robust standard errors*). There are two ways to do this -- you can code them by hand; or use a built-in, `confint`. After you conduct your test, write a narrative statement of your test results. 
 
 ```{r cards ols regression}
-mod <- 'fill this in'
+mod <- 'fill this in' # this should be a model object, class = 'lm'. 
 ```
 
 5. Calculate the 95% confidence interval using robust standard errors, using the `sandwich` package. There is a function in `lmtest` called `coefci` that can help with this. It is also possible to do this work by hand. After you conduct your test, write a narrative statement of your test results.
