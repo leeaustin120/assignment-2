@@ -6,7 +6,7 @@ output: github_document
 ---
 
 
-```{r package loads, warning=FALSE}
+```{r package loads, warning=FALSE, message=FALSE}
 library(data.table)
 library(sandwich)
 library(lmtest)
@@ -15,14 +15,14 @@ library(ggplot2)
 library(knitr)
 ```
 
-```{r, child='./question/question_1.Rmd'}
+```{r, child='./questions/question_1.Rmd'}
 ```
 
-```{r, child='./question/question_2.Rmd'}
+```{r, child='./questions/question_2.Rmd'}
 ```
 
-```{r, child='./question/question_3.Rmd'}
+```{r, child='./questions/question_3.Rmd'}
 ```
 
-```{r, child='./question/question_4.Rmd'}
+```{r, child='./questions/question_4.Rmd'}
 ```
