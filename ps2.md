@@ -176,14 +176,16 @@ t_test_sweat <- 'fill this in'
 
 ``` r
 # do your work, and then save your computed p-value in the object
-
-creative_ri <- 'fill this in'
+creative_ate     <- 'fill this in'
+creative_ri      <- 'fill this in'
+creative_p_value <- 'fill this in'
 ```
 
 ``` r
 # do your work, and then save your computed p-value in the object
-
-sweat_ri <- 'fill this in'
+sweat_ate     <- 'fill this in'
+sweat_ri      <- 'fill this in'
+sweat_p_value <- 'fill this in'
 ```
 
 1.  Which of these tests are more appropriate to the task at hand, and
