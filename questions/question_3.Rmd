@@ -1,5 +1,7 @@
 # Power Analysis 
 
+(Because there are a _lot_ of ways to write this code, we're not going to write a tight testing suite against this question.) 
+
 Understanding whether your experiment design and data collection strategy are able to reject the null hypothesis *when they should* is valuable! And, this isn't theoretical value. If your design and data collection cannot reject the null hypothesis, why even run the experiment in the first place?
 
 The classical formulation of power asks, "Given a test procedure and data, what proportion of the tests I *could conduct* would reject the null hypothesis?" 
