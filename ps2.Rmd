@@ -23,6 +23,3 @@ library(knitr)
 
 ```{r, child='./questions/question_3.Rmd'}
 ```
-
-```{r, child='./questions/question_4.Rmd'}
-```
