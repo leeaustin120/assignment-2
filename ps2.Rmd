@@ -1,10 +1,19 @@
 ---
 title: "Problem Set 2"
-author: "Alex, Micah, and Scott"
-date: "12/07/2020"
-output: github_document
+author: "Alex, Micah, Scott, and David"
+date: "12/01/2021"
+name: "YOUR NAME HERE"
+output: pdf_document
+#output: github_document
 ---
+```{r global options, include = FALSE}
+knitr::opts_chunk$set(include = FALSE, message = FALSE, warning = FALSE )
 
+knitr::knit_engines$set(text = function(options) {
+  code <- paste(options$code, collapse = "\n")
+})
+
+```
 
 ```{r package loads, warning=FALSE, message=FALSE}
 library(data.table)
@@ -17,9 +26,9 @@ library(knitr)
 
 ```{r, child='./questions/question_1.Rmd'}
 ```
-
+\newpage
 ```{r, child='./questions/question_2.Rmd'}
 ```
-
+\newpage
 ```{r, child='./questions/question_3.Rmd'}
 ```

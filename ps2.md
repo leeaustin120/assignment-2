@@ -1,158 +1,110 @@
 Problem Set 2
 ================
-Alex, Micah, and Scott
-12/07/2020
-
-``` r
-library(data.table)
-library(sandwich)
-library(lmtest)
-
-library(ggplot2)
-library(knitr)
-```
+Alex, Micah, Scott, and David
+12/01/2021
 
 # 1. What happens when pilgrims attend the Hajj pilgrimage to Mecca?
 
-What happens when a diverse set of people are brought together toward a
-common purpose? Maybe it brings people together, or maybe instead it
-highlights the differences between groups. [Clingingsmith, Khwaja and
-Kremer (2009)](https://dash.harvard.edu/handle/1/3659699) investigate
-the question. by asking Pakistani nationals to provide information about
-their views about people from other nations.
+A. State the sharp-null hypothesis that you will be testing.
 
-The random assignment and data is collected in the following way
-(detailed in the paper):
+**Answer: …**
 
--   Pakistani nationals apply for a chance to attend the Hajj at a
-    domestic bank. Saudi Arabia agreed in the time period of the
-    study (2006) to grant 150,000 visas.
--   Of the 135,000 people who applied for a visa, 59% of those who
-    applied were successful.
--   The remainder of the visas were granted under a different allocation
-    method that was not randomly assigned, and so this experiment cannot
-    provide causal evidence about other allocation mechanisms.
--   Among the 135,000 who apply, the authors conduct a random sample and
-    survey about these respondents views about others.
-
-Using the data collected by the authors, test, using randomization
-infernece, whether there is a change in beliefs about others as a result
-of attending the Hajj.
-
--   Use, as your primary outcome the `views` variable. This variable is
-    a column-sum of each respondent’s views toward members of other
-    countries.
--   Use, as your treatment feature `success`. This variable encodes
-    whether the respondent successfully attended the Hajj.
+B. Using `data.table`, group the data by `success` and report whether
+views toward others are generally more positive among lottery winners or
+lottery non-winners. This answer should be of the form
+`d[ , .(mean_views = ...), keyby = ...]` where you have filled in the
+`...` with the appropriate functions and variables.
 
 ``` r
-d <- fread("../data/clingingsmith_2009.csv")
+# the result should be a data.table with two columns and two rows
+hajj_group_mean <- 'fill this in' 
+
+# from the `hajj_group_mean` produce a single, numeric vector that is the ate. 
+# check that it is numeric using `class(hajj_ate)`
+hajj_ate        <- 'fill this in' 
 ```
 
-1.  State the sharp-null hypothesis that you will be testing.
-
-> Fill this in with your null.
-
-1.  Using `data.table`, group the data by `success` and report whether
-    views toward others are generally more positive among lottery
-    winners or lottery non-winners. This answer should be of the form
-    `d[ , .(mean_views = ...), keyby = ...]` where you have filled in
-    the `...` with the appropriate functions and varaibles.
+**Answer: …**
 
 ``` r
-hajj_group_mean <- 'fill this in' # the result should be a data.table with two colums and two rows
-hajj_ate        <- 'fill this in' # from the `hajj_group_mean` produce a single, numeric vector that is the ate. check that it is numeric using `class(hajj_ate)`
-```
-
-But is this a “meaningful” difference? Or, could a difference of this
-size have arisen from an “unlucky” randomization? Conduct 10,000
-simulated random assignments under the sharp null hypothesis to find
-out. (Don’t just copy the code from the async, think about how to write
-this yourself.)
-
-``` r
-## do your work to conduct the randomiation inference here.
+## do your work to conduct the randomization inference here.
 ## as a reminder, RI will randomly permute / assign the treatment variable
 ## and recompute the test-statistic (i.e. the mean difference) under each permutation
-
-hajj_ri_distribution <- 'fill this in' # this should be a numeric vector that has a length equal to the number of RI permutations you ran
+## this should be a numeric vector that has a length equal to the number 
+## of RI permutations you ran
+hajj_ri_distribution <- 'fill this in' 
 ```
 
-1.  How many of the simulated random assignments generate an estimated
-    ATE that is at least as large as the actual estimate of the ATE?
-    Conduct your work in the code chunk below, saving the results into
-    `hajj_count_larger`, but also support your coding with a narrative
-    description. In that narrative description (and throughout), use R’s
-    “inline code chunks” to write your answer consistent with each time
-    your run your code.
+C. How many of the simulated random assignments generate an estimated
+ATE that is at least as large as the actual estimate of the ATE? Conduct
+your work in the code chunk below, saving the results into
+`hajj_count_larger`, but also support your coding with a narrative
+description. In that narrative description (and throughout), use R’s
+“inline code chunks” to write your answer consistent with each time your
+run your code.
 
 ``` r
-hajj_count_larger <- 'fill this in' # length 1 numeric vector from comparison of `hajj_ate` and `hajj_ri_distribution`
+# length 1 numeric vector from comparison of `hajj_ate` and `hajj_ri_distribution`
+hajj_count_larger <- 'fill this in' 
 ```
 
-1.  If there are `hajj_count_larger` randomizations that are larger than
-    `hajj_ate`, what is the implied *one-tailed* p-value? Both write the
-    code in the following chunk, and include a narrative description of
-    the result following your code.
+**Answer: …**
+
+D. If there are `hajj_count_larger` randomizations that are larger than
+`hajj_ate`, what is the implied *one-tailed* p-value? Both write the
+code in the following chunk, and include a narrative description of the
+result following your code.
 
 ``` r
-hajj_one_tailed_p_value <- 'fill this in' # length 1 numeric vector 
+# length 1 numeric vector
+hajj_one_tailed_p_value <- 'fill this in'  
 ```
 
-1.  Now, conduct a similar test, but for a two-sided p-value. You can
-    either use two tests, one for larger than and another for smaller
-    than; or, you can use an absolute value (`abs`). Both write the code
-    in the following chunk, and include a narrative description of the
-    result following your code.
+**Answer: …**
+
+E. Now, conduct a similar test, but for a two-sided p-value. You can
+either use two tests, one for larger than and another for smaller than;
+or, you can use an absolute value (`abs`). Both write the code in the
+following chunk, and include a narrative description of the result
+following your code.
 
 ``` r
-hajj_two_tailed_p_value <- 'fill this in' # length 1 numeric vector 
+# length 1 numeric vector
+hajj_two_tailed_p_value <- 'fill this in'  
 ```
+
+**Answer: …**
 
 # 2. Sports Cards
 
-In this experiment, the experimenters invited consumers at a sports card
-trading show to bid against one other bidder for a pair trading cards.
-We abstract from the multi-unit-auction details here, and simply state
-that the treatment auction format was theoretically predicted to produce
-lower bids than the control auction format. We provide you a relevant
-subset of data from the experiment.
-
-In this question, we are asking you to produce p-values and confidence
-intervals in three different ways:
-
-1.  Using a `t.test`;
-2.  Using a regression; and,
-3.  Using randomization inference.
+A. Using a `t.test`, compute a 95% confidence interval for the
+difference between the treatment mean and the control mean. After you
+conduct your test, write a narrative statement, *using inline code
+evaluation* that describes what your tests find, and how you interpret
+these results. (You should be able to look into `str(t_test_cards)` to
+find the pieces that you want to pull to include in your written
+results.)
 
 ``` r
-d <- fread('../data/list_data_2019.csv')
+# this should be the t.test object. Extract pieces from this object 
+# in-text below the code chunk.
+t_test_cards <- 'fill this in'  
 ```
 
-1.  Using a `t.test`, compute a 95% confidence interval for the
-    difference between the treatment mean and the control mean. After
-    you conduct your test, write a narrative statement, using inline
-    code evaluation that describes what your tests find, and how you
-    interpret these results. (You should be able to look into
-    `str(t_test_cards)` to find the pieces that you want to pull to
-    include in your written results.)
+**Narrative Analysis: …**
 
-``` r
-t_test_cards <- 'fill this in' # this should be the t.test object. Extract pieces from this object in-text below the code chunk. 
-```
+B. In plain language, what does this confidence interval mean?
 
-1.  In plain language, what does this confidence interval mean?
+**Answer: …**
 
-> ‘fill this in’
-
-1.  Conduct a randomization inference process, with `n_ri_loops = 1000`,
-    using an estimator that you write by hand (i.e. in the same way as
-    earlier questions). On the sharp-null distribution that this process
-    creates, compute the 2.5% quantile and the 97.5% quantile using the
-    function `quantile` with the appropriate vector passed to the
-    `probs` argument. This is the randomization-based uncertainty that
-    is generated by your design. After you conduct your test, write a
-    narrative statement of your test results.
+C. Conduct a randomization inference process, with `n_ri_loops = 1000`,
+using an estimator that you write by hand (i.e. in the same way as
+earlier questions). On the sharp-null distribution that this process
+creates, compute the 2.5% quantile and the 97.5% quantile using the
+function `quantile` with the appropriate vector passed to the `probs`
+argument. This is the randomization-based uncertainty that is generated
+by your design. After you conduct your test, write a narrative statement
+of your test results.
 
 ``` r
 ## first, do you work for the randomization inference
@@ -165,114 +117,118 @@ cards_ri_quantiles    <- 'fill this in' # there's a built-in to pull these.
 cards_ri_p_value      <- 'fill this in'
 ```
 
-1.  Do you learn anything different if you regress the outcome on a
-    binary treatment variable? To answer this question, regress `bid` on
-    a binary variable equal to 0 for the control auction and 1 for the
-    treatment auction and then calculate the 95% confidence interval
-    using *classical standard errors* (in a moment you will calculate
-    with *robust standard errors*). There are two ways to do this – you
-    can code them by hand; or use a built-in, `confint`. After you
-    conduct your test, write a narrative statement of your test results.
+**Narrative: …**
+
+D. Do you learn anything different if you regress the outcome on a
+binary treatment variable? To answer this question, regress `bid` on a
+binary variable equal to 0 for the control auction and 1 for the
+treatment auction and then calculate the 95% confidence interval using
+*classical standard errors* (in a moment you will calculate with *robust
+standard errors*). There are two ways to do this – you can code them by
+hand; or use a built-in, `confint`. After you conduct your test, write a
+narrative statement of your test results.
 
 ``` r
-mod <- 'fill this in' # this should be a model object, class = 'lm'. 
+# this should be a model object, class = 'lm'. 
+mod <- 'fill this in' 
 ```
 
-1.  Calculate the 95% confidence interval using robust standard errors,
-    using the `sandwich` package. There is a function in `lmtest` called
-    `coefci` that can help with this. It is also possible to do this
-    work by hand. After you conduct your test, write a narrative
-    statement of your test results.
+**Narrative: …**
+
+E. Calculate the 95% confidence interval using robust standard errors,
+using the `sandwich` package. There is a function in `lmtest` called
+`coefci` that can help with this. It is also possible to do this work by
+hand. After you conduct your test, write a narrative statement of your
+test results.
 
 ``` r
-cards_robust_ci <- 'fill this in' # this should be a numeric vector of length 2
+# this should be a numeric vector of length 2
+cards_robust_ci <- 'fill this in' 
 ```
 
-1.  Characterize what you learn from each of these different methods –
-    are the results contingent on the method of analysis that you
-    choose?
+**Narrative: …**
 
-# Power Analysis
+F. Characterize what you learn from each of these different methods –
+are the results contingent on the method of analysis that you choose?
 
-(Because there are a *lot* of ways to write this code, we’re not going
-to write a tight testing suite against this question.)
+**Answer: …**
 
-Understanding whether your experiment design and data collection
-strategy are able to reject the null hypothesis *when they should* is
-valuable! And, this isn’t theoretical value. If your design and data
-collection cannot reject the null hypothesis, why even run the
-experiment in the first place?
+# 3. Power Analysis
 
-The classical formulation of power asks, “Given a test procedure and
-data, what proportion of the tests I *could conduct* would reject the
-null hypothesis?”
+A. Describe a t-test based testing procedure that you might conduct for
+this experiment. What is your null hypothesis, and what would it take
+for you to reject this null hypothesis? (This second statement could
+either be in terms of p-values, or critical values.)
 
-Imagine that you and David Reiley are going to revive the sports card
-experiment from the previous question. However, because it is for a
-class project, and because you’ve already spent all your money on a
-shiny new data science degree :raised\_hands: :money\_with\_wings: ,
-you’re not going to be able to afford to recruit as many participants as
-before.
+**Answer: …**
 
-1.  Describe a t-test based testing procedure that you might conduct for
-    this experiment. What is your null hypothesis, and what would it
-    take for you to reject this null hypothesis? (This second statement
-    could either be in terms of p-values, or critical values.)
-
-1.  Suppose that you are only able to recruit 10 people to be a part of
-    your experiment – 5 in treatment and another 5 in control. Simulate
-    “re-conducting” the sports card experiment once by sampling from the
-    data you previously collected, and conducting the test that you’ve
-    written down in part 1 above. Given the results of this 10 person
-    simulation, would your test reject the null hypothesis?
+B. Suppose that you are only able to recruit 10 people to be a part of
+your experiment – 5 in treatment and another 5 in control. Simulate
+“re-conducting” the sports card experiment once by sampling from the
+data you previously collected, and conducting the test that you’ve
+written down in part 1 above. *Given the results of this 10 person
+simulation, would your test reject the null hypothesis?*
 
 ``` r
-t_test_ten_people <- 'fill this in' # this should be a test object
+# this should be a test object
+t_test_ten_people <- 'fill this in' 
 ```
 
-1.  Now, repeat this process – sampling 10 people from your existing
-    data and conducting the appropriate test – one-thousand times. Each
-    time that you conduct this sample and test, pull the p-value from
-    your t-test and store it in an object for later use. Consider
-    whether your sampling process should sample with or without
-    replacement.
+**Answer: …**
+
+C. Now, repeat this process – sampling 10 people from your existing data
+and conducting the appropriate test – one-thousand times. Each time that
+you conduct this sample and test, pull the p-value from your t-test and
+store it in an object for later use. *Consider whether your sampling
+process should sample with or without replacement.*
 
 ``` r
-t_test_p_values <- rep(NA, 1000) # fill this in with the p-values from your power analysis
+# fill this in with the p-values from your power analysis
+t_test_p_values <- rep(NA, 1000) 
 
-## you can either write a for loop, use an apply method, or use replicate (which is an easy-of-use wrapper to an apply method)
+## you can either write a for loop, use an apply method, or use replicate 
+## (which is an easy-of-use wrapper to an apply method)
 ```
 
-1.  Use `ggplot` and either `geom_hist()` or `geom_density()` to produce
-    a distribution of your p-values, and describe what you see. What
-    impression does this leave you with about the power of your test?
+**Answer: …**
 
-2.  Suppose that you and David were to actually run this experiment and
-    design – sample 10 people, conduct a t-test, and draw a conclusion.
-    **And** suppose that when you get the data back, **lo and behold**
-    it happens to reject the null hypothesis. Given the power that your
-    design possesses, does the result seem reliable? Or, does it seem
-    like it might be a false-positive result?
+D. Use `ggplot` and either `geom_hist()` or `geom_density()` to produce
+a distribution of your p-values, and describe what you see. *What
+impression does this leave you with about the power of your test?*
 
-1.  Apply the decision rule that you wrote down in part 1 above to each
-    of the simulations you have conducted. What proportion of your
-    simulations have rejected your null hypothesis? This is the p-value
-    that this design and testing procedure generates. After you write
-    and execute your code, include a narrative sentence or two about
-    what you see.
+**Answer: …**
+
+E. Suppose that you and David were to actually run this experiment and
+design – sample 10 people, conduct a t-test, and draw a conclusion.
+**And** suppose that when you get the data back, **lo and behold** it
+happens to reject the null hypothesis. Given the power that your design
+possesses, does the result seem reliable? Or, does it seem like it might
+be a false-positive result?
+
+**Answer: …**
+
+F. Apply the decision rule that you wrote down in part 1 above to each
+of the simulations you have conducted. What proportion of your
+simulations have rejected your null hypothesis? This is the p-value that
+this design and testing procedure generates. After you write and execute
+your code, include a narrative sentence or two about what you see.
 
 ``` r
 t_test_rejects <- 'fill this in'
 ```
 
-1.  Does buying more sample increase the power of your test? Apply the
-    algorithm you have just written onto different sizes of data.
-    Namely, conduct the exact same process that you have for 10 people,
-    but now conduct the process for every 10% of recruitment size of the
-    original data: Conduct a power analysis with a 10%, 20%, 30%, … 200%
-    sample of the original data. (You could be more granular if you
-    like, perhaps running this task for every 1% of the data).
+**Answer: …**
+
+G. Does buying more sample increase the power of your test? Apply the
+algorithm you have just written onto different sizes of data. Namely,
+conduct the exact same process that you have for 10 people, but now
+conduct the process for every 10% of recruitment size of the original
+data: Conduct a power analysis with a 10%, 20%, 30%, … 200% sample of
+the original data. (You could be more granular if you like, perhaps
+running this task for every 1% of the data).
 
 ``` r
 percentages_to_sample <- 'fill this in'
 ```
+
+**Answer: …**
