@@ -43,7 +43,7 @@ hajj_ate        <- 'fill this in'
 
 
 
-```{test}
+```{text}
 But is this a "meaningful" difference? Or, could a difference of this size have arisen from an "unlucky" randomization? Conduct 10,000 simulated random assignments under the sharp null hypothesis to find out. (Do not just copy the code from the async, think about how to write this yourself.) 
 ```
 
