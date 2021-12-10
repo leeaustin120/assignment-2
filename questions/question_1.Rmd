@@ -1,6 +1,6 @@
 # 1. What happens when pilgrims attend the Hajj pilgrimage to Mecca? 
 
-```{text}
+```{problem_description}
 What happens when a diverse set of people are brought together toward a common purpose? Maybe it brings people together, or maybe instead it highlights the differences between groups.  [Clingingsmith, Khwaja and Kremer (2009)](https://dash.harvard.edu/handle/1/3659699) investigate the question. by asking Pakistani nationals to provide information about their views about people from other nations. 
 
 The random assignment and data is collected in the following way (detailed in the paper): 
@@ -20,7 +20,8 @@ Using the data collected by the authors, test, using randomization infernece, wh
 d <- fread("../data/clingingsmith_2009.csv")
 ```
 
-A. State the sharp-null hypothesis that you will be testing.
+A. State the sharp-null hypothesis that you will be testing.  
+
 ```{r, include = TRUE}
 
 ```
@@ -43,7 +44,7 @@ hajj_ate        <- 'fill this in'
 
 
 
-```{text}
+```{problem_description}
 But is this a "meaningful" difference? Or, could a difference of this size have arisen from an "unlucky" randomization? Conduct 10,000 simulated random assignments under the sharp null hypothesis to find out. (Do not just copy the code from the async, think about how to write this yourself.) 
 ```
 
@@ -67,7 +68,7 @@ hajj_count_larger <- 'fill this in'
 
 
 
-D. If there are `hajj_count_larger` randomizations that are larger than `hajj_ate`, what is the implied *one-tailed* p-value? Both write the code in the following chunk, and include a narrative description of the result following your code.
+D. If there are `hajj_count_larger` (`r hajj_count_larger`) randomizations that are larger than `hajj_ate` (`r hajj_ate`), what is the implied *one-tailed* p-value? Both write the code in the following chunk, and include a narrative description of the result following your code.  
 
 ```{r hajj one-tailed p-value, include=TRUE}
 # length 1 numeric vector

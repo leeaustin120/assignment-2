@@ -9,7 +9,7 @@ output: pdf_document
 ```{r global options, include = FALSE}
 knitr::opts_chunk$set(include = FALSE, message = FALSE, warning = FALSE )
 
-knitr::knit_engines$set(text = function(options) {
+knitr::knit_engines$set(problem_description = function(options) {
   code <- paste(options$code, collapse = "\n")
 })
 

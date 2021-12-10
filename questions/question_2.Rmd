@@ -1,6 +1,6 @@
 # 2. Sports Cards
 
-```{text}
+```{problem_description}
 In this experiment, the experimenters invited consumers at a sports card trading show to bid against one other bidder for a pair trading cards.  We abstract from the multi-unit-auction details here, and simply state that the treatment auction format was theoretically predicted to produce lower bids than the control auction format.  We provide you a relevant subset of data from the experiment.
 
 In this question, we are asking you to produce p-values and confidence intervals in three different ways: 
