@@ -14,9 +14,6 @@ A. Describe a t-test based testing procedure that you might conduct for this exp
 
 **Answer: ...**
 
-
-
-
 B. Suppose that you are only able to recruit 10 people to be a part of your experiment -- 5 in treatment and another 5 in control. Simulate "re-conducting" the sports card experiment once by sampling from the data you previously collected, and conducting the test that you've written down in part 1 above. *Given the results of this 10 person simulation, would your test reject the null hypothesis?*
 
 ```{r ten person sample, include=TRUE}
@@ -25,8 +22,6 @@ t_test_ten_people <- 'fill this in'
 ```
 
 **Answer: ...**
-
-
 
 C. Now, repeat this process -- sampling 10 people from your existing data and conducting the appropriate test -- one-thousand times. Each time that you conduct this sample and test, pull the p-value from your t-test and store it in an object for later use. *Consider whether your sampling process should sample with or without replacement.*
 
@@ -40,8 +35,6 @@ t_test_p_values <- rep(NA, 1000)
 
 **Answer: ...**
 
-
-
 D. Use `ggplot` and either `geom_hist()` or `geom_density()` to produce a distribution of your p-values, and describe what you see. *What impression does this leave you with about the power of your test?* 
 
 ```{r histogram of ten person samples, include=TRUE}
@@ -49,8 +42,6 @@ D. Use `ggplot` and either `geom_hist()` or `geom_density()` to produce a distri
 ```
 
 **Answer: ...**
-
-
 
 E. Suppose that you and David were to actually run this experiment and design -- sample 10 people, conduct a t-test, and draw a conclusion. **And** suppose that when you get the data back, **lo and behold** it happens to reject the null hypothesis. Given the power that your design possesses, does the result seem reliable? Or, does it seem like it might be a false-positive result?
 
@@ -60,8 +51,6 @@ E. Suppose that you and David were to actually run this experiment and design --
 
 **Answer: ...**
 
-
-
 F. Apply the decision rule that you wrote down in part 1 above to each of the simulations you have conducted. What proportion of your simulations have rejected your null hypothesis? This is the p-value that this design and testing procedure generates. After you write and execute your code, include a narrative sentence or two about what you see.  
 
 ```{r ten-person power, include=TRUE}
@@ -70,8 +59,6 @@ t_test_rejects <- 'fill this in'
 
 **Answer: ...**
 
-
-
 G. Does buying more sample increase the power of your test? Apply the algorithm you have just written onto different sizes of data. Namely, conduct the exact same process that you have for 10 people, but now conduct the process for every 10% of recruitment size of the original data: Conduct a power analysis with a 10%, 20%, 30%, ... 200% sample of the original data. (You could be more granular if you like, perhaps running this task for every 1% of the data). 
 
 ```{r, include=TRUE} 
@@ -79,5 +66,3 @@ percentages_to_sample <- 'fill this in'
 ```
 
 **Answer: ...**
-
-

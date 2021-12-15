@@ -28,7 +28,6 @@ A. State the sharp-null hypothesis that you will be testing.
 
 **Answer: ...**
 
-
 B. Using `data.table`, group the data by `success` and report whether views toward others are generally more positive among lottery winners or lottery non-winners. This answer should be of the form `d[ , .(mean_views = ...), keyby = ...]` where you have filled in the `...` with the appropriate functions and variables. 
 
 ```{r actual hajj ate, include = TRUE}
@@ -41,8 +40,6 @@ hajj_ate        <- 'fill this in'
 ```
 
 **Answer: ...**
-
-
 
 ```{problem_description}
 But is this a "meaningful" difference? Or, could a difference of this size have arisen from an "unlucky" randomization? Conduct 10,000 simulated random assignments under the sharp null hypothesis to find out. (Do not just copy the code from the async, think about how to write this yourself.) 
@@ -66,8 +63,6 @@ hajj_count_larger <- 'fill this in'
 
 **Answer: ...**
 
-
-
 D. If there are `hajj_count_larger` (`r hajj_count_larger`) randomizations that are larger than `hajj_ate` (`r hajj_ate`), what is the implied *one-tailed* p-value? Both write the code in the following chunk, and include a narrative description of the result following your code.  
 
 ```{r hajj one-tailed p-value, include=TRUE}
@@ -78,8 +73,6 @@ hajj_one_tailed_p_value <- 'fill this in'
 
 **Answer: ...**
 
-
-
 E. Now, conduct a similar test, but for a two-sided p-value. You can either use two tests, one for larger than and another for smaller than; or, you can use an absolute value (`abs`). Both write the code in the following chunk, and include a narrative description of the result following your code. 
 
 ```{r hajj two-tailed p-value, include=TRUE}
@@ -88,6 +81,3 @@ hajj_two_tailed_p_value <- 'fill this in'
 ```
 
 **Answer: ...**
-
-
-
