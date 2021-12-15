@@ -1,4 +1,4 @@
-# 1. What happens when pilgrims attend the Hajj pilgrimage to Mecca? 
+# What happens when pilgrims attend the Hajj pilgrimage to Mecca? 
 
 ```{problem_description}
 What happens when a diverse set of people are brought together toward a common purpose? Maybe it brings people together, or maybe instead it highlights the differences between groups.  [Clingingsmith, Khwaja and Kremer (2009)](https://dash.harvard.edu/handle/1/3659699) investigate the question. by asking Pakistani nationals to provide information about their views about people from other nations. 
@@ -20,7 +20,8 @@ Using the data collected by the authors, test, using randomization infernece, wh
 d <- fread("../data/clingingsmith_2009.csv")
 ```
 
-A. State the sharp-null hypothesis that you will be testing.  
+## State a null hypothesis
+State the sharp-null hypothesis that you will be testing.  
 
 ```{r, include = TRUE}
 
@@ -28,7 +29,8 @@ A. State the sharp-null hypothesis that you will be testing.
 
 **Answer:** ...
 
-B. Using `data.table`, group the data by `success` and report whether views toward others are generally more positive among lottery winners or lottery non-winners. This answer should be of the form `d[ , .(mean_views = ...), keyby = ...]` where you have filled in the `...` with the appropriate functions and variables. 
+## Group by average
+Using `data.table`, group the data by `success` and report whether views toward others are generally more positive among lottery winners or lottery non-winners. This answer should be of the form `d[ , .(mean_views = ...), keyby = ...]` where you have filled in the `...` with the appropriate functions and variables. 
 
 ```{r actual hajj ate, include = TRUE}
 # the result should be a data.table with two columns and two rows
@@ -54,6 +56,7 @@ But is this a "meaningful" difference? Or, could a difference of this size have 
 hajj_ri_distribution <- 'fill this in' 
 ```
 
+## Randomization inference: At least as large
 C. How many of the simulated random assignments generate an estimated ATE that is at least as large as the actual estimate of the ATE? Conduct your work in the code chunk below, saving the results into `hajj_count_larger`, but also support your coding with a narrative description. In that narrative description (and throughout), use R's "inline code chunks" to write your answer consistent with each time your run your code.  
 
 ```{r hajj one-tailed count, include = TRUE}
@@ -63,7 +66,8 @@ hajj_count_larger <- 'fill this in'
 
 **Answer:** ...
 
-D. If there are `hajj_count_larger` (`r hajj_count_larger`) randomizations that are larger than `hajj_ate` (`r hajj_ate`), what is the implied *one-tailed* p-value? Both write the code in the following chunk, and include a narrative description of the result following your code.  
+## Randomization inference: one-sided p-value
+If there are `hajj_count_larger` (`r hajj_count_larger`) randomizations that are larger than `hajj_ate` (`r hajj_ate`), what is the *one-tailed* p-value? Both write the code in the following chunk, and include a narrative description of the result following your code.  
 
 ```{r hajj one-tailed p-value, include=TRUE}
 # length 1 numeric vector
@@ -73,7 +77,8 @@ hajj_one_tailed_p_value <- 'fill this in'
 
 **Answer:** ...
 
-E. Now, conduct a similar test, but for a two-sided p-value. You can either use two tests, one for larger than and another for smaller than; or, you can use an absolute value (`abs`). Both write the code in the following chunk, and include a narrative description of the result following your code. 
+## Randomization inference: two-sided p-value
+Now, conduct a similar test, but for a two-sided p-value. You can either use two tests, one for larger than and another for smaller than; or, you can use an absolute value (`abs`). Both write the code in the following chunk, and include a narrative description of the result following your code. 
 
 ```{r hajj two-tailed p-value, include=TRUE}
 # length 1 numeric vector
