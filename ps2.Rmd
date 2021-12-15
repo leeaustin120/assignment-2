@@ -3,8 +3,9 @@ title: "Problem Set 2"
 author: "Alex, Micah, Scott, and David"
 date: "12/01/2021"
 name: "YOUR NAME HERE"
-output: pdf_document
-#output: github_document
+output: 
+  pdf_document: 
+    number_sections: true
 ---
 ```{r global options, include = FALSE}
 knitr::opts_chunk$set(include = FALSE, message = FALSE, warning = FALSE )
@@ -12,7 +13,6 @@ knitr::opts_chunk$set(include = FALSE, message = FALSE, warning = FALSE )
 knitr::knit_engines$set(problem_description = function(options) {
   code <- paste(options$code, collapse = "\n")
 })
-
 ```
 
 ```{r package loads, warning=FALSE, message=FALSE}
@@ -24,11 +24,18 @@ library(ggplot2)
 library(knitr)
 ```
 
+\tableofcontents
+\newpage
+
 ```{r, child='./questions/question_1.Rmd'}
 ```
+
 \newpage
+
 ```{r, child='./questions/question_2.Rmd'}
 ```
+
 \newpage
+
 ```{r, child='./questions/question_3.Rmd'}
 ```
