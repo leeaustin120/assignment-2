@@ -1,3 +1,8 @@
+---
+output:
+  pdf_document: default
+  html_document: default
+---
 # Power Analysis 
 
 ```{problem_description}
@@ -57,7 +62,7 @@ Suppose that you and David were to actually run this experiment and design -- sa
 **Answer:** ...
 
 ## Conduct a power analysis 
-F. Apply the decision rule that you wrote down in part 1 above to each of the simulations you have conducted. What proportion of your simulations have rejected your null hypothesis? This is the p-value that this design and testing procedure generates. After you write and execute your code, include a narrative sentence or two about what you see.  
+Apply the decision rule that you wrote down in part 1 above to each of the simulations you have conducted. What proportion of your simulations have rejected your null hypothesis? This is the power that this design and testing procedure generates. After you write and execute your code, include a narrative sentence or two about what you see.  
 
 ```{r ten-person power, include=TRUE}
 t_test_rejects <- 'fill this in'
