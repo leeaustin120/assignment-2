@@ -1,8 +1,8 @@
 ---
 title: "Problem Set 2"
 author: "Alex, Micah, Scott, and David"
-date: "12/01/2021"
-name: "YOUR NAME HERE"
+date: "10/1/2025"
+name: "Austin Lee"
 output: 
   pdf_document: 
     number_sections: true
@@ -28,14 +28,22 @@ library(knitr)
 \newpage
 
 ```{r, child='./questions/question_1.Rmd'}
+
+
 ```
 
 \newpage
 
 ```{r, child='./questions/question_2.Rmd'}
+
+
+
 ```
 
 \newpage
 
 ```{r, child='./questions/question_3.Rmd'}
+
+
+
 ```

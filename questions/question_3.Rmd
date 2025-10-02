@@ -18,17 +18,26 @@ Imagine that you and David Reiley are going to revive the sports card experiment
 ## Describe your testing procedure
 Describe a t-test based testing procedure that you might conduct for this experiment. What is your null hypothesis, and what would it take for you to reject this null hypothesis? (This second statement could either be in terms of p-values, or critical values.)
 
-**Answer:** ...
+**Answer:** For this experiment, I could leverage a t-test based procedure where I would test the differences in means between the control and treatment groups. My null hypothesis would be that assigned treatment would have no effect on bids. We would reject the null hypothesis if the experiment yielded a p-value of less than .05, therefore setting our alpha at 5%.
 
 ## Suppose you only had ten subjects, what would you learn
 Suppose that you are only able to recruit 10 people to be a part of your experiment -- 5 in treatment and another 5 in control. Simulate "re-conducting" the sports card experiment once by sampling from the data you previously collected, and conducting the test that you've written down in part 1 above. *Given the results of this 10 person simulation, would your test reject the null hypothesis?*
 
 ```{r ten person sample, include=TRUE}
 # this should be a test object
-t_test_ten_people <- 'fill this in' 
+d <- fread('../data/list_data_2019.csv')
+treatment_pool <- d$bid[d$uniform_price_auction == 1]
+control_pool <- d$bid[d$uniform_price_auction == 0]
+
+sample_treatment <- sample(treatment_pool,5, replace = FALSE) 
+sample_control <- sample(control_pool,5, replace = FALSE)
+
+t_test_ten_people <- t.test(sample_treatment, sample_control,  conf.level = .95)
+t_test_ten_people
 ```
 
-**Answer:** ...
+
+**Answer:** Given 10 people and using a t-test we would fail to reject the null that treatment had an effect, given the p-value is .19.
 
 ## With only ten subjects, what is your power? 
 Repeat this process -- sampling 10 people from your existing data and conducting the appropriate test -- one-thousand times. Each time that you conduct this sample and test, pull the p-value from your t-test and store it in an object for later use. *Consider whether your sampling process should sample with or without replacement.*
@@ -36,21 +45,47 @@ Repeat this process -- sampling 10 people from your existing data and conducting
 ```{r many ten person samples, include=TRUE}
 # fill this in with the p-values from your power analysis
 t_test_p_values <- rep(NA, 1000) 
+num_sims = 1000
+treatment_pool <- d$bid[d$uniform_price_auction == 1]
+control_pool <- d$bid[d$uniform_price_auction == 0]
+
+for (i in 1:num_sims){
+
+sample_treatment <- sample(treatment_pool,5, replace = FALSE) 
+sample_control <- sample(control_pool,5, replace = FALSE)
+
+t_test_ten_people <- t.test(sample_treatment, sample_control,  conf.level = .95)
+
+t_test_p_values[i] <- t_test_ten_people$p.value  
+}
+
+t_test_p_values
+
+mean(t_test_p_values <.05)
 
 ## you can either write a for loop, use an apply method, or use replicate 
 ## (which is an easy-of-use wrapper to an apply method)
 ```
 
-**Answer:** ...
+**Answer:** with 10 people, the power looks like its 11.9%.
 
 ## Visual analysis
 Use `ggplot` and either `geom_hist()` or `geom_density()` to produce a distribution of your p-values, and describe what you see. *What impression does this leave you with about the power of your test?* 
 
 ```{r histogram of ten person samples, include=TRUE}
+library(ggplot2)
+ggplot(data.frame(pval = t_test_p_values), aes(x = pval)) +
+  geom_histogram(binwidth = 0.05, fill = "skyblue", color = "white") +
+  labs(title = "Distribution of p-values",
+       x = "p-value",
+       y = "Count") +
+  theme_minimal()
+
+hist(t_test_p_values)
 
 ```
 
-**Answer:** ...
+**Answer:** I'm left with the impression that we don't have sufficient power to run an experiment at 5% alpha. The distribution is not concentrated near zero and corresponds to an empirical power of 12%. With 10 people, if we were to simulate the experiment 1000 times, we would reject the null 11.9% of the time at a p-value of 5%. This means there isn't a good chance of detecting a real effect.
 
 ## Interpret your results, given your power
 Suppose that you and David were to actually run this experiment and design -- sample 10 people, conduct a t-test, and draw a conclusion. **And** suppose that when you get the data back, **lo and behold** it happens to reject the null hypothesis. Given the power that your design possesses, does the result seem reliable? Or, does it seem like it might be a false-positive result?
@@ -59,22 +94,59 @@ Suppose that you and David were to actually run this experiment and design -- sa
 
 ```
 
-**Answer:** ...
+**Answer:** Given the design of the test and the power in the section mentioned above, it seems very likely that a reject the null result would be a false-positive. 
 
 ## Conduct a power analysis 
 Apply the decision rule that you wrote down in part 1 above to each of the simulations you have conducted. What proportion of your simulations have rejected your null hypothesis? This is the power that this design and testing procedure generates. After you write and execute your code, include a narrative sentence or two about what you see.  
 
 ```{r ten-person power, include=TRUE}
-t_test_rejects <- 'fill this in'
+t_test_rejects <- mean(t_test_p_values <.05)
+t_test_rejects
 ```
 
-**Answer:** ...
+**Answer:** I'm left with the impression that we don't have sufficient power to run an experiment at 5% alpha. The distribution is not concentrated near zero and corresponds to an empirical power of 12%. With 10 people, if we were to simulate the experiment 1000 times, we would reject the null 11.9% of the time at a p-value of 5%. This means there isn't a good chance of detecting a real effect.
 
 ## Moar power! 
 Does buying more sample increase the power of your test? Apply the algorithm you have just written onto different sizes of data. Namely, conduct the exact same process that you have for 10 people, but now conduct the process for every 10% of recruitment size of the original data: Conduct a power analysis with a 10%, 20%, 30%, ... 200% sample of the original data. (You could be more granular if you like, perhaps running this task for every 1% of the data). 
 
 ```{r, include=TRUE} 
-percentages_to_sample <- 'fill this in'
+
+percentages_to_sample <- seq(0.1, 2.0, by = 0.1)
+num_sims <- 1000
+treat_pool   <- d$bid[d$uniform_price_auction == 1]
+control_pool <- d$bid[d$uniform_price_auction == 0]
+
+n_treat_pool <- length(treat_pool)
+n_control_pool <- length(control_pool)
+
+power_results <- data.frame(
+  pct = percentages_to_sample,
+  power = NA
+)
+
+
+for (p in seq_along(percentages_to_sample)) {
+  pct <- percentages_to_sample[p]
+  n_treat   <- round(pct * length(treatment_pool)) #get the n size by % of length of pool
+  n_control <- round(pct * length(control_pool))
+  
+  replace_treat   <- pct > 1 # when over 100%, need to sample with replacements 
+  replace_control <- pct > 1 # when over 100%, need to sample with replacements 
+  p_vals <- numeric(num_sims)
+  
+for (sim in 1:num_sims) {
+    sample_treatment <- sample(treatment_pool, n_treat, replace = replace_treat)
+    sample_control   <- sample(control_pool,   n_control, replace = replace_control)
+  
+    t_out <- t.test(sample_treatment,sample_control)
+    p_vals[sim] <- t_out$p.value
+
+}
+  power_results$power[p] <- mean(p_vals < .05) 
+}
+
+power_results
+
 ```
 
-**Answer:** ...
+**Answer:** Yes, power results seem to increase as we increase sample

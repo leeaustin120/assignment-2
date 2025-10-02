@@ -24,24 +24,31 @@ d <- fread("../data/clingingsmith_2009.csv")
 State the sharp-null hypothesis that you will be testing.  
 
 ```{r, include = TRUE}
-
+d
 ```
 
-**Answer:** ...
+**Answer:** 
+
+The sharp-null hypothesis for this experiment is that for every unit attending the hajj, attending the hajj has no effect on their view score. Mathemathically, this is represented as for each unit the Tau = 0 for each unit.
 
 ## Group by average
 Using `data.table`, group the data by `success` and report whether views toward others are generally more positive among lottery winners or lottery non-winners. This answer should be of the form `d[ , .(mean_views = ...), keyby = ...]` where you have filled in the `...` with the appropriate functions and variables. 
 
 ```{r actual hajj ate, include = TRUE}
 # the result should be a data.table with two columns and two rows
-hajj_group_mean <- 'fill this in' 
+hajj_group_mean <- d[,.(mean_views = mean(d$views, na.rm = TRUE)), keyby = d$success]
+  hajj_group_mean
+  'fill this in' 
 
 # from the `hajj_group_mean` produce a single, numeric vector that is the ate. 
 # check that it is numeric using `class(hajj_ate)`
-hajj_ate        <- 'fill this in' 
+
+hajj_ate        <- hajj_group_mean[2,2]- hajj_group_mean[1,2] 
+hajj_ate
+class(hajj_ate)
 ```
 
-**Answer:** ...
+**Answer:** There is no difference in average views across lottery winners and lottery non-winners.
 
 ```{problem_description}
 But is this a "meaningful" difference? Or, could a difference of this size have arisen from an "unlucky" randomization? Conduct 10,000 simulated random assignments under the sharp null hypothesis to find out. (Do not just copy the code from the async, think about how to write this yourself.) 
@@ -53,7 +60,27 @@ But is this a "meaningful" difference? Or, could a difference of this size have 
 ## and recompute the test-statistic (i.e. the mean difference) under each permutation
 ## this should be a numeric vector that has a length equal to the number 
 ## of RI permutations you ran
-hajj_ri_distribution <- 'fill this in' 
+
+set.seed(123)
+num_sim <-10000
+
+#hajj_ri_distribution <- replicate(num_sim,{
+# z_perm <- sample(d$success)  
+# mean(d$views[z_perm==1], na.rm= TRUE) - mean(d$views[z_perm==0],na.rm= TRUE)
+#})
+
+hajj_ri_distribution <- numeric(num_sim)
+
+for (sim in 1:num_sim) {
+  perm<-sample(d$success) # need to sample the population and relabel each time
+  treat_mean <- mean(d$views[perm==1], na.rm = TRUE) #gets mean for assigned treatment 
+  control_mean <- mean(d$views[perm==0], na.rm = TRUE)  #gets mean for assigned 
+  hajj_ri_distribution[sim] <- treat_mean - control_mean #calcs diff on means 
+}
+  
+
+hist(hajj_ri_distribution)
+
 ```
 
 ## Randomization inference: At least as large
@@ -61,28 +88,35 @@ C. How many of the simulated random assignments generate an estimated ATE that i
 
 ```{r hajj one-tailed count, include = TRUE}
 # length 1 numeric vector from comparison of `hajj_ate` and `hajj_ri_distribution`
-hajj_count_larger <- 'fill this in' 
+hajj_count_larger <- sum(hajj_ri_distribution >= as.numeric(hajj_ate)) # / length(hajj_ri_distribution)
+hajj_count_larger
 ```
 
-**Answer:** ...
+**Answer:** 5029 random assignments generate an estimated ATE that is at least as large as the actual estimate of the ATE.
 
 ## Randomization inference: one-sided p-value
 If there are `hajj_count_larger` (`r hajj_count_larger`) randomizations that are larger than `hajj_ate` (`r hajj_ate`), what is the *one-tailed* p-value? Both write the code in the following chunk, and include a narrative description of the result following your code.  
 
 ```{r hajj one-tailed p-value, include=TRUE}
 # length 1 numeric vector
-hajj_one_tailed_p_value <- 'fill this in'  
-
+hajj_one_tailed_p_value <- hajj_count_larger / length(hajj_ri_distribution) #'fill this in'  
+hajj_one_tailed_p_value
 ```
 
-**Answer:** ...
+**Answer:** the one-tailed p-value is .5029. This means that 50.29% of the simulated randomizations generated results at least as large as the actual estimate of ATE. This suggests that the observed effect is not unusual under the sharp null, indicating that it would be difficult to reject the sharp-null that each unit has a treatment effect of 0.
 
 ## Randomization inference: two-sided p-value
 Now, conduct a similar test, but for a two-sided p-value. You can either use two tests, one for larger than and another for smaller than; or, you can use an absolute value (`abs`). Both write the code in the following chunk, and include a narrative description of the result following your code. 
 
 ```{r hajj two-tailed p-value, include=TRUE}
 # length 1 numeric vector
-hajj_two_tailed_p_value <- 'fill this in'  
+
+hajj_count_ex_2_tail <- sum(abs(hajj_ri_distribution) >= (as.numeric(hajj_ate)))
+hajj_count_ex_2_tail
+
+hajj_two_tailed_p_value <- hajj_count_ex_2_tail/length(hajj_ri_distribution)
+                                
+hajj_two_tailed_p_value
 ```
 
-**Answer:** ...
+**Answer:** two-tail p value is 1. Againm this suggests that the observed effect is not unusual under the sharp null, indicating that it would difficult to reject the sharp-null that each unit has a treatment effect of 0.
